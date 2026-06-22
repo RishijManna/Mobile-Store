@@ -1,0 +1,381 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.favorites-header {
+    background: linear-gradient(179deg, #ffac57 0%, #ffdc8d 25%, #fdffbe 50%, #feffd1 75%, #ffffff 100%);
+    padding: 119px 20px;
+    text-align: center;
+    color: rgb(119 97 33);
+    margin-bottom: 55px;
+}
+
+.favorites-header h1 {
+    font-size: 55px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.favorites-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.empty-favorites {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-favorites i {
+    font-size: 80px;
+    color: #dc2626;
+    margin-bottom: 20px;
+}
+
+.empty-favorites h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.empty-favorites p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.shop-now-btn {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.shop-now-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+    color: white;
+}
+
+.login-prompt {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    margin: 40px 0;
+}
+
+.login-prompt i {
+    font-size: 80px;
+    color: #4f46e5;
+    margin-bottom: 20px;
+}
+
+.login-prompt h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.login-prompt p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+    color: white;
+}
+
+.favorite-card {
+    position: relative;
+    transition: all 0.3s;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.remove-favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    color: #dc2626;
+}
+
+.remove-favorite-btn:hover {
+    transform: scale(1.1);
+    background: #dc2626;
+    color: white;
+}
+
+.product-image {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-category {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4f46e5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.product-description {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #10b981;
+    margin-bottom: 15px;
+}
+
+.view-details {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+.view-details:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .favorites-header {
+        padding: 40px 15px;
+    }
+    
+    .favorites-header h1 {
+        font-size: 28px;
+    }
+    
+    .favorites-header p {
+        font-size: 14px;
+    }
+    
+    .product-title {
+        font-size: 16px;
+    }
+    
+    .price {
+        font-size: 18px;
+    }
+    
+    .login-prompt {
+        padding: 40px 20px;
+        margin: 20px;
+    }
+    
+    .login-prompt h3 {
+        font-size: 22px;
+    }
+    
+    .login-prompt i {
+        font-size: 60px;
+    }
+}
+</style>
+
+<div class="favorites-header">
+    <h1><i class="fas fa-heart"></i> My Favorites</h1>
+    <p>Your collection of favorite products</p>
+</div>
+
+<div class="container">
+    {% if user_not_logged_in %}
+    <!-- Show login prompt for non-authenticated users -->
+    <div class="login-prompt">
+        <i class="fas fa-sign-in-alt"></i>
+        <h3>Please Login to View Favorites</h3>
+        <p>You need to be logged in to see and manage your favorite products.</p>
+        <a href="{% url 'login' %}" class="login-btn">
+            <i class="fas fa-key"></i> Login Now
+        </a>
+    </div>
+    {% elif posts %}
+    <!-- Show favorites for logged-in users with favorites -->
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <div class="card favorite-card">
+                <button class="remove-favorite-btn" onclick="removeFavorite('{{ post.id }}', this)">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                
+                {% with first_variant=post.variants.first %}
+                
+                {% if post.cover_image %}
+                <img src="{{ post.cover_image.url }}" class="product-image" alt="{{ post.title }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x250?text=No+Image" class="product-image">
+                {% endif %}
+                
+                <div class="product-info">
+                    <span class="product-category">{{ post.get_category_display }}</span>
+                    <h3 class="product-title">{{ post.title }}</h3>
+                    <p class="product-description">{{ post.description|truncatewords:20 }}</p>
+                    
+                    {% if first_variant %}
+                    <div class="price">
+                        {% if first_variant.discount_percent > 0 %}
+                        <span style="text-decoration: line-through; font-size: 14px; color: #9ca3af;">₹ {{ first_variant.price }}</span>
+                        <span> ₹ {{ first_variant.final_price }}</span>
+                        {% else %}
+                        ₹ {{ first_variant.price }}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{% url 'product_detail' post.id %}" class="view-details">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                {% endwith %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Show empty state for logged-in users with no favorites -->
+    <div class="empty-favorites">
+        <i class="far fa-heart"></i>
+        <h3>No favorites yet!</h3>
+        <p>Start adding products to your favorites list by clicking the heart icon on any product.</p>
+        <a href="{% url 'home' %}" class="shop-now-btn">
+            <i class="fas fa-shopping-cart"></i> Shop Now
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function removeFavorite(postId, button) {
+    // Check if user is logged in using the global function from base.html
+    if (typeof isUserLoggedIn !== 'undefined' && !isUserLoggedIn()) {
+        showToast('Please login to manage favorites', 'info');
+        setTimeout(() => {
+            window.location.href = '/login/';
+        }, 1500);
+        return;
+    }
+    
+    fetch('/toggle-favorite/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({ post_id: postId })
+    })
+    .then(response => {
+        if (response.status === 401) {
+            showToast('Please login to manage favorites', 'info');
+            setTimeout(() => {
+                window.location.href = '/login/';
+            }, 1500);
+            throw new Error('Not authenticated');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.status === 'removed') {
+            const card = button.closest('.col-lg-4');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.remove();
+                if (document.querySelectorAll('.favorite-card').length === 0) {
+                    location.reload();
+                }
+            }, 300);
+            showToast('Removed from favorites', 'info');
+        }
+    })
+    .catch(error => {
+        if (error.message !== 'Not authenticated') {
+            showToast('Something went wrong. Please try again.', 'error');
+        }
+    });
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+{% endblock %}

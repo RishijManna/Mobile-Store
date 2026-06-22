@@ -1,0 +1,988 @@
+/* =========================================================
+   NEXT-GEN MOBILE STORE UI
+   Premium • Modern • Animated • Glass Design
+========================================================= */
+
+/* ===============================
+   COLOR SYSTEM — NEW DESIGN
+=============================== */
+
+:root {
+
+    --primary:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #06b6d4
+        );
+
+    --primary-solid:
+        #4f46e5;
+
+    --accent:
+        #06b6d4;
+
+    --background:
+        linear-gradient(
+            120deg,
+            #eef2ff,
+            #f8fafc
+        );
+
+    --card:
+        rgba(255,255,255,0.65);
+
+    --border:
+        rgba(255,255,255,0.35);
+
+    --text:
+        #111827;
+
+}
+
+
+
+/* ===============================
+   GLOBAL RESET
+=============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+
+    font-family: 'Inter', sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+
+}
+
+
+
+/* ===============================
+   MAIN LAYOUT
+=============================== */
+
+main {
+    flex: 1;
+}
+
+
+
+/* ===============================
+   NAVBAR — GLASS
+=============================== */
+
+.custom-navbar {
+
+    background:
+        rgba(255,255,255,0.65);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.08);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    animation:
+        navbarSlide 0.6s ease;
+
+}
+
+@keyframes navbarSlide {
+
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+}
+
+.navbar-brand-text {
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    background: var(--primary);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+.logo-box {
+
+    font-size: 28px;
+
+    animation:
+        logoFloat 3s ease-in-out infinite;
+
+}
+
+@keyframes logoFloat {
+
+    0% { transform: translateY(0); }
+
+    50% { transform: translateY(-6px); }
+
+    100% { transform: translateY(0); }
+
+}
+
+
+
+/* ===============================
+   HERO — GRADIENT WAVE
+=============================== */
+
+.hero-section {
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #06b6d4,
+            #4f46e5
+        );
+
+    background-size: 200% 200%;
+
+    color: white;
+
+    padding: 90px 20px;
+
+    text-align: center;
+
+    animation:
+        heroMove 10s ease infinite;
+
+}
+
+@keyframes heroMove {
+
+    0% { background-position: 0% 50%; }
+
+    50% { background-position: 100% 50%; }
+
+    100% { background-position: 0% 50%; }
+
+}
+
+.hero-title {
+
+    font-size: 44px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+}
+
+.hero-subtitle {
+
+    font-size: 18px;
+
+    opacity: 0.95;
+
+}
+
+.hero-badge {
+
+    background:
+        rgba(255,255,255,0.2);
+
+    padding: 10px 22px;
+
+    border-radius: 30px;
+
+    margin-bottom: 14px;
+
+}
+
+
+
+/* ===============================
+   PRODUCT CARDS — GLASS
+=============================== */
+
+.card {
+
+    background:
+        var(--card);
+
+    backdrop-filter:
+        blur(12px);
+
+    border-radius: 18px;
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+    transition:
+        0.35s;
+
+    position: relative;
+
+}
+
+.card:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,0.15);
+
+}
+
+
+
+/* IMAGE ZOOM */
+
+.card-img-top {
+
+    transition:
+        transform 0.4s ease;
+
+}
+
+.card:hover .card-img-top {
+
+    transform:
+        scale(1.08);
+
+}
+
+
+
+/* SHIMMER EFFECT */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.5),
+            transparent
+        );
+
+    transition: 0.5s;
+
+}
+
+.card:hover::before {
+
+    left: 100%;
+
+}
+
+
+
+/* ===============================
+   BUTTONS — GLOW
+=============================== */
+
+.btn {
+
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    padding: 12px 22px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #06b6d4
+        );
+
+    border: none;
+
+    color: white;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        0.25s;
+
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+
+
+/* RIPPLE EFFECT */
+
+.btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    background:
+
+        rgba(255,255,255,0.4);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        0.5s;
+
+}
+
+.btn:active::after {
+
+    width: 200px;
+    height: 200px;
+
+}
+
+
+
+/* ===============================
+   VISIT STORE — PREMIUM
+=============================== */
+
+.visit-store-section {
+
+    background:
+
+        rgba(255,255,255,0.7);
+
+    backdrop-filter:
+        blur(10px);
+
+    padding: 50px;
+
+    border-radius: 20px;
+
+    box-shadow:
+
+        0 12px 28px rgba(0,0,0,0.12);
+
+    margin-top: 50px;
+
+    margin-bottom: 50px;
+
+}
+
+
+
+/* STORE CARDS */
+
+.store-card {
+
+    background:
+        white;
+
+    padding: 26px;
+
+    border-radius: 16px;
+
+    transition:
+        0.3s;
+
+}
+
+.store-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+
+        0 12px 24px rgba(0,0,0,0.12);
+
+}
+
+
+
+/* ===============================
+   BRAND LOGOS — ANIMATED
+=============================== */
+
+.brand-section {
+
+    padding: 40px 0;
+
+}
+
+.brand-logos {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 45px;
+
+    flex-wrap: wrap;
+
+}
+
+.brand-logos img {
+
+    height: 55px;
+
+    filter: grayscale(100%);
+
+    transition: 0.35s;
+
+}
+
+.brand-logos img:hover {
+
+    filter: grayscale(0%);
+
+    transform:
+        scale(1.15)
+        rotate(2deg);
+
+}
+
+
+
+/* ===============================
+   BACKGROUND FLOATING LIGHTS
+=============================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(79,70,229,0.15),
+            transparent
+        );
+
+    top: -200px;
+    left: -200px;
+
+    animation:
+        floatLight 12s infinite;
+
+    z-index: -1;
+
+}
+
+@keyframes floatLight {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(120px, 80px);
+    }
+
+    100% {
+        transform: translate(0,0);
+    }
+
+}
+
+
+
+/* ===============================
+   SCROLLBAR — MODERN
+=============================== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background:
+
+        linear-gradient(
+            #4f46e5,
+            #06b6d4
+        );
+
+    border-radius: 10px;
+
+}
+
+
+
+/* ===============================
+   MOBILE
+=============================== */
+
+@media (max-width: 768px) {
+
+.hero-title {
+    font-size: 30px;
+}
+
+.visit-store-section {
+    padding: 30px;
+}
+
+.store-card {
+    margin-bottom: 15px;
+}
+
+}
+/* ===== BASE RESPONSIVE SETTINGS ===== */
+* {
+    box-sizing: border-box;
+}
+
+/* ===== RESPONSIVE HERO SECTION ===== */
+.hero-section {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(6, 182, 212, 0.1));
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 300px;
+        padding: 40px 15px;
+    }
+    
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .hero-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        min-height: 250px;
+        padding: 30px 15px;
+    }
+    
+    .hero-title {
+        font-size: 24px;
+    }
+    
+    .hero-subtitle {
+        font-size: 14px;
+    }
+}
+
+/* ===== RESPONSIVE SEARCH SECTION ===== */
+.search-filters-section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .search-filters-section {
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 12px;
+    }
+}
+
+/* ===== RESPONSIVE SEARCH INPUT ===== */
+.search-input {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+}
+
+.search-input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+@media (max-width: 768px) {
+    .search-input {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+/* ===== RESPONSIVE FILTER BUTTONS ===== */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 30px;
+    background: #f1f5f9;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+}
+
+@media (max-width: 640px) {
+    .filter-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-btn {
+        padding: 5px 12px;
+        font-size: 11px;
+    }
+}
+
+/* ===== RESPONSIVE PRODUCT GRID ===== */
+.products-heading {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .products-heading {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Card hover effects for desktop only */
+@media (min-width: 1025px) {
+    .card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+}
+
+/* ===== RESPONSIVE TABLES (Admin Dashboard) ===== */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table {
+        min-width: 600px;
+    }
+    
+    th, td {
+        padding: 10px 8px !important;
+        font-size: 13px;
+    }
+}
+
+/* ===== RESPONSIVE FORMS (Add/Edit Post) ===== */
+@media (max-width: 768px) {
+    .main-card {
+        margin: 10px;
+    }
+    
+    .gradient-header {
+        padding: 15px;
+    }
+    
+    .variant-box {
+        padding: 15px !important;
+    }
+    
+    .variant-box h6 {
+        font-size: 16px;
+    }
+}
+
+/* ===== RESPONSIVE VARIANT IMAGES ===== */
+.existing-images-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.existing-image-item {
+    width: 70px;
+    height: 70px;
+}
+
+@media (max-width: 480px) {
+    .existing-image-item {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ===== RESPONSIVE MODAL DIALOGS ===== */
+@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .modal-content {
+        border-radius: 12px;
+    }
+}
+
+/* ===== RESPONSIVE STORE CARDS ===== */
+.store-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.store-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    height: 100%;
+    transition: transform 0.3s;
+}
+
+@media (max-width: 768px) {
+    .store-card {
+        padding: 20px;
+    }
+    
+    .store-card h5 {
+        font-size: 18px;
+    }
+    
+    .card-text {
+        font-size: 13px;
+    }
+}
+
+/* ===== RESPONSIVE PRODUCT DETAIL ===== */
+@media (max-width: 768px) {
+    .product-card {
+        padding: 15px;
+    }
+    
+    .image-box {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .main-product-image {
+        max-height: 250px;
+    }
+    
+    .variant-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+}
+
+/* ===== FIX FOR IOS ZOOM ISSUES ===== */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    font-size: 16px !important;
+}
+
+/* ===== IMPROVE SCROLLING ON MOBILE ===== */
+body {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== RESPONSIVE MARGINS AND PADDINGS ===== */
+@media (max-width: 768px) {
+    .mt-5 {
+        margin-top: 1.5rem !important;
+    }
+    
+    .mb-5 {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .p-4 {
+        padding: 1rem !important;
+    }
+    
+    .gap-3 {
+        gap: 0.75rem !important;
+    }
+}
+
+/* ===== BETTER VISUAL FEEDBACK FOR TOUCH ===== */
+@media (hover: none) and (pointer: coarse) {
+    .btn:active,
+    .filter-btn:active,
+    .card:active {
+        opacity: 0.8;
+    }
+}
+
+/* ===== HIDE BACKGROUND VIDEOS ON MOBILE FOR PERFORMANCE ===== */
+@media (max-width: 768px) {
+    .video-bg {
+        display: none;
+    }
+    
+    .floating-gadget,
+    .particles {
+        display: none;
+    }
+}
+
+/* ===== RESPONSIVE FONT SIZES ===== */
+@media (max-width: 768px) {
+    .fw-bold {
+        font-weight: 600 !important;
+    }
+    
+    small, .small {
+        font-size: 11px !important;
+    }
+}
+
+/* ===== RESPONSIVE BADGES ===== */
+.badge {
+    font-size: 11px;
+    padding: 5px 8px;
+}
+
+@media (max-width: 768px) {
+    .badge {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+}

@@ -1,0 +1,965 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body {
+background: linear-gradient(135deg,#f4f7ff,#eef2ff);
+}
+
+/* MAIN CARD */
+.main-card {
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+transition: transform 0.3s ease;
+}
+
+.main-card:hover {
+transform: translateY(-2px);
+}
+
+/* HEADER */
+.gradient-header {
+background: linear-gradient(135deg,#f59e0b,#fbbf24);
+padding: 22px;
+position: relative;
+overflow: hidden;
+}
+
+.gradient-header::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(10px, 10px); }
+}
+
+/* INPUT FIX */
+.form-control {
+width: 100%;
+border-radius: 10px;
+padding: 10px;
+font-size: 15px;
+transition: all 0.3s ease;
+}
+
+.form-control:focus {
+border-color: #f59e0b;
+box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* TEXTAREA */
+textarea {
+width: 100%;
+min-height: 140px;
+resize: vertical;
+transition: all 0.3s ease;
+}
+
+textarea:focus {
+border-color: #f59e0b;
+box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* VARIANT BOX */
+.variant-box {
+background: #ffffff;
+border-radius: 14px;
+transition: all 0.3s ease;
+border: 1px solid #e2e8f0;
+position: relative;
+overflow: hidden;
+}
+
+.variant-box:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+border-color: #fde68a;
+}
+
+.variant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #fef3c7;
+}
+
+.variant-number {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.btn-modern {
+border-radius: 10px;
+font-weight: 600;
+padding: 10px 18px;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.btn-modern:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-modern:active {
+transform: translateY(0);
+}
+
+.optional-badge {
+    font-size: 11px;
+    color: #888;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+/* EXISTING IMAGES STYLES */
+.existing-images-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.existing-image-item {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+.existing-image-item:hover {
+    transform: scale(1.05);
+    border-color: #f59e0b;
+}
+
+.existing-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.delete-image-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #dc3545;
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.delete-image-btn:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.image-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    color: #374151;
+}
+
+.deleted-image {
+    opacity: 0.4;
+    filter: blur(1px);
+    border-color: #dc3545;
+}
+
+/* Form Section */
+.form-section {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Image Preview for New Uploads */
+.image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.image-preview {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Required field indicator */
+.required-field {
+    border-left: 3px solid #f59e0b;
+}
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #f59e0b;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+/* Help Text */
+.help-text {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Divider */
+.custom-divider {
+    margin: 25px 0;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+}
+
+/* Success Button */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* Outline Button */
+.btn-outline-primary {
+    border: 2px solid #f59e0b;
+    color: #000000;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #856de8, #fbbf24);
+    border-color: transparent;
+    color: white;
+}
+
+/* Danger Button */
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gradient-header {
+        padding: 15px;
+    }
+    
+    .variant-box {
+        padding: 15px !important;
+    }
+    
+    .btn-modern {
+        padding: 8px 14px;
+    }
+    
+    .existing-image-item {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* Form Label */
+.form-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Floating Animation for Update Button */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.btn-success {
+    animation: float 3s ease-in-out infinite;
+}
+
+.btn-success:hover {
+    animation: none;
+}
+
+/* Tooltip Style */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: none;
+    z-index: 100;
+}
+
+[data-tooltip]:hover:before {
+    display: block;
+}
+
+/* Toast Notification */
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    z-index: 9999;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.toast-message.show {
+    transform: translateX(0);
+}
+
+.toast-success {
+    background: #10b981;
+}
+
+.toast-info {
+    background: #3b82f6;
+}
+
+@media (max-width: 768px) {
+    .toast-message {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        transform: translateY(100px);
+    }
+    
+    .toast-message.show {
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+<div class="container mt-5" style="max-width: 950px;">
+
+<div class="card main-card border-0">
+
+<div class="gradient-header text-dark text-center">
+    <h3 class="fw-bold mb-1">
+        <i class="fas fa-edit me-2"></i>Edit Product
+    </h3>
+    <small>Update Product Details</small>
+</div>
+
+<div class="card-body p-4">
+
+<form method="POST" enctype="multipart/form-data" id="editProductForm">
+{% csrf_token %}
+
+<!-- BASIC INFORMATION SECTION -->
+<div class="form-section">
+    <div class="section-title">
+        <i class="fas fa-info-circle text-warning"></i>
+        Basic Information
+    </div>
+    
+    <!-- PRODUCT NAME -->
+    <div class="mb-3">
+        <label class="form-label">
+            <i class="fas fa-tag text-warning me-1"></i>Product Name 
+            <span class="text-danger">*</span>
+        </label>
+        {{ form.title }}
+    </div>
+    
+    <!-- CATEGORY -->
+<div class="mb-3">
+    <label class="form-label">
+        <i class="fas fa-folder-open text-warning me-1"></i>Category 
+        <span class="text-danger">*</span>
+    </label>
+    <select name="category" class="form-control" required>
+        <option value="phones" {% if post.category == 'phones' %}selected{% endif %}>📱 Phones</option>
+        <option value="headphones" {% if post.category == 'headphones' %}selected{% endif %}>🎧 Headphones</option>
+        <option value="earbuds" {% if post.category == 'earbuds' %}selected{% endif %}>🎵 Earbuds</option>
+        <option value="chargers" {% if post.category == 'chargers' %}selected{% endif %}>⚡ Chargers</option>
+        <option value="phone_cover" {% if post.category == 'phone_cover' %}selected{% endif %}>📱 Phone Cover</option>
+        <option value="power_banks" {% if post.category == 'power_banks' %}selected{% endif %}>🔋 Power Banks</option>
+        <option value="fridge" {% if post.category == 'fridge' %}selected{% endif %}>🧊 Fridge</option>
+        <option value="washing_machine" {% if post.category == 'washing_machine' %}selected{% endif %}>🧺 Washing Machine</option>
+        <option value="tv" {% if post.category == 'tv' %}selected{% endif %}>📺 TV</option>
+        <option value="ac" {% if post.category == 'ac' %}selected{% endif %}>❄️ AC</option>
+        <option value="laptop" {% if post.category == 'laptop' %}selected{% endif %}>💻 Laptop</option>  <!-- ADD THIS LINE -->
+        <option value="others" {% if post.category == 'others' %}selected{% endif %}>📦 Others</option>
+    </select>
+</div>
+    
+    <!-- COVER IMAGE -->
+    <div class="mb-3">
+        <label class="form-label">
+            <i class="fas fa-image text-warning me-1"></i>Update Cover Image
+        </label>
+        
+        {% if post.cover_image %}
+        <div class="mb-2">
+            <div class="image-preview-container">
+                <div class="image-preview">
+                    <img src="{{ post.cover_image.url }}" alt="Current cover image">
+                </div>
+            </div>
+            <div class="mt-2">
+                <label class="text-danger" style="cursor: pointer;">
+                    <input type="checkbox" name="delete_cover_image" value="yes"> 
+                    <i class="fas fa-trash-alt me-1"></i>Remove existing cover image
+                </label>
+            </div>
+        </div>
+        {% endif %}
+        
+        {{ form.cover_image }}
+        <small class="help-text">Upload a new cover image to replace the existing one</small>
+        <div id="newCoverPreview" class="image-preview-container mt-2"></div>
+    </div>
+    
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+        <label class="form-label">
+            <i class="fas fa-align-left me-1"></i>General Description
+        </label>
+        {{ form.description }}
+        <small class="help-text">Describe the product features, benefits, and specifications</small>
+    </div>
+</div>
+
+<hr class="custom-divider">
+
+<!-- PRODUCT VARIANTS SECTION -->
+<div class="form-section">
+    <div class="section-title">
+        <i class="fas fa-palette text-warning"></i>
+        Edit Product Variants
+    </div>
+    
+    <p class="text-muted small mb-3">
+        <i class="fas fa-info-circle"></i> 
+        <span class="text-danger">*</span> Required fields | 
+        <span class="text-secondary">(Optional)</span> fields can be left empty
+    </p>
+    
+    <div id="variant-container">
+        {% for variant in variants %}
+        
+        <input type="hidden" name="variant_ids[]" value="{{ variant.id }}">
+        
+        <div class="variant-box border p-3 mb-4" data-variant-id="{{ variant.id }}">
+            
+            <div class="variant-header">
+                <span class="variant-number">Variant {{ forloop.counter }}</span>
+                <button type="button" class="btn btn-danger btn-sm btn-modern" onclick="deleteVariant(this)">
+                    <i class="fas fa-trash-alt me-1"></i>Delete
+                </button>
+            </div>
+            
+            <div class="row">
+                <!-- COLOR - REQUIRED -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-palette"></i> Color 
+                        <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" name="color[]" class="form-control required-field" 
+                           value="{{ variant.color }}" required>
+                </div>
+                
+                <!-- PRICE - REQUIRED -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-rupee-sign"></i> Price (₹) 
+                        <span class="text-danger">*</span>
+                    </label>
+                    <input type="number" name="price[]" class="form-control required-field" 
+                           value="{{ variant.price }}" step="0.01" required>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- STORAGE - OPTIONAL -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-database"></i> Storage 
+                        <span class="optional-badge">(Optional)</span>
+                    </label>
+                    <input type="text" name="storage[]" class="form-control optional-field" 
+                           value="{{ variant.storage|default:'' }}" placeholder="e.g., 128GB, 256GB">
+                    <small class="help-text">For phones/tablets/laptops</small>
+                </div>
+                
+                <!-- RAM - OPTIONAL -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-microchip"></i> RAM 
+                        <span class="optional-badge">(Optional)</span>
+                    </label>
+                    <input type="text" name="ram[]" class="form-control optional-field" 
+                           value="{{ variant.ram|default:'' }}" placeholder="e.g., 8GB, 12GB">
+                    <small class="help-text">For phones/laptops</small>
+                </div>
+                
+                <!-- BATTERY CAPACITY - OPTIONAL -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-battery-full"></i> Battery Capacity 
+                        <span class="optional-badge">(Optional)</span>
+                    </label>
+                    <input type="text" name="battery_capacity[]" class="form-control optional-field" 
+                           value="{{ variant.battery_capacity|default:'' }}" placeholder="e.g., 5000mAh">
+                    <small class="help-text">For phones, power banks, etc.</small>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- DISCOUNT - REQUIRED -->
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-percent"></i> Discount (%) 
+                        <span class="text-danger">*</span>
+                    </label>
+                    <input type="number" name="discount_percent[]" class="form-control" 
+                           value="{{ variant.discount_percent }}" step="0.01" required>
+                    <small class="help-text">Enter 0 if no discount</small>
+                </div>
+            </div>
+            
+            <!-- EXISTING IMAGES SECTION WITH DELETE OPTION -->
+            <div class="mb-3">
+                <label class="image-label">
+                    <i class="fas fa-images me-1"></i>Existing Images
+                </label>
+                <div class="existing-images-container" id="existing-images-{{ variant.id }}">
+                    {% for img in variant.images.all %}
+                    <div class="existing-image-item" data-image-id="{{ img.id }}" id="img-container-{{ img.id }}">
+                        <img src="{{ img.image.url }}" alt="Variant image">
+                        <button type="button" class="delete-image-btn" onclick="markImageForDeletion(this, '{{ img.id }}', '{{ variant.id }}')">
+                            ×
+                        </button>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted small">No images uploaded for this variant</p>
+                    {% endfor %}
+                </div>
+                <input type="hidden" name="deleted_images_{{ variant.id }}" id="deleted-images-{{ variant.id }}" value="">
+            </div>
+            
+            <!-- UPLOAD NEW IMAGES - OPTIONAL -->
+            <div class="mb-3">
+                <label class="fw-semibold">
+                    <i class="fas fa-upload me-1"></i>Upload New Images 
+                    <span class="optional-badge">(Optional)</span>
+                </label>
+                <input type="file" name="images_{{ forloop.counter0 }}" class="form-control" 
+                       multiple accept="image/*" 
+                       onchange="previewNewImages(this, '{{ forloop.counter0 }}')">
+                <small class="help-text">Add new images if needed (existing images shown above - you can delete unwanted ones by clicking the × button)</small>
+                <div id="newImagesPreview_{{ forloop.counter0 }}" class="image-preview-container mt-2"></div>
+            </div>
+            
+            <!-- VARIANT DESCRIPTION - OPTIONAL -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="fas fa-align-left"></i> Variant Description 
+                    <span class="optional-badge">(Optional)</span>
+                </label>
+                <textarea name="variant_description[]" class="form-control" rows="3" 
+                          placeholder="Specific details about this variant...">{{ variant.description|default:'' }}</textarea>
+            </div>
+            
+        </div>
+        
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-3">
+        <button type="button" class="btn btn-outline-primary btn-modern" onclick="addVariant()">
+            <i class="fas fa-plus-circle me-2"></i>Add Another Variant
+        </button>
+    </div>
+</div>
+
+<br>
+
+<div class="d-grid gap-2">
+    <button type="submit" class="btn btn-success btn-lg fw-bold btn-modern" id="submitBtn">
+        <i class="fas fa-save me-2"></i>Update Product
+    </button>
+    <button type="button" class="btn btn-secondary btn-modern" onclick="window.location.href='/admin-dashboard/'">
+        <i class="fas fa-times me-2"></i>Cancel
+    </button>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let variantCount = Number("{{ variants|length }}");
+let deletedImagesMap = {};
+
+// Preview new images before upload
+function previewNewImages(input, variantIndex) {
+    const previewContainer = document.getElementById(`newImagesPreview_${variantIndex}`);
+    if (!previewContainer) return;
+    
+    previewContainer.innerHTML = '';
+    
+    if (input.files) {
+        Array.from(input.files).forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.createElement('div');
+                preview.className = 'image-preview';
+                preview.innerHTML = `
+                    <img src="${e.target.result}" alt="Preview ${index + 1}">
+                    <div class="remove-preview" onclick="this.parentElement.remove()">×</div>
+                `;
+                previewContainer.appendChild(preview);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+}
+
+// Preview new cover image
+const coverImageInput = document.querySelector('input[name="cover_image"]');
+if (coverImageInput) {
+    coverImageInput.addEventListener('change', function(e) {
+        const previewContainer = document.getElementById('newCoverPreview');
+        if (previewContainer) {
+            previewContainer.innerHTML = '';
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.createElement('div');
+                    preview.className = 'image-preview';
+                    preview.innerHTML = `<img src="${e.target.result}" alt="New cover preview">`;
+                    previewContainer.appendChild(preview);
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        }
+    });
+}
+
+function markImageForDeletion(button, imageId, variantId) {
+    const imageContainer = button.closest('.existing-image-item');
+    imageContainer.classList.add('deleted-image');
+    button.disabled = true;
+    button.style.opacity = '0.5';
+    
+    if (!deletedImagesMap[variantId]) {
+        deletedImagesMap[variantId] = [];
+    }
+    
+    if (!deletedImagesMap[variantId].includes(imageId)) {
+        deletedImagesMap[variantId].push(imageId);
+    }
+    
+    const hiddenInput = document.getElementById(`deleted-images-${variantId}`);
+    if (hiddenInput) {
+        hiddenInput.value = deletedImagesMap[variantId].join(',');
+    }
+    
+    showToast('Image marked for deletion', 'info');
+}
+
+function addVariant() {
+    const container = document.getElementById("variant-container");
+    const newVariantId = variantCount;
+    
+    const div = document.createElement("div");
+    div.className = "variant-box border p-3 mb-4";
+    div.setAttribute('data-variant-id', `new-${newVariantId}`);
+    
+    div.innerHTML = `
+        <input type="hidden" name="variant_ids[]" value="">
+        
+        <div class="variant-header">
+            <span class="variant-number">Variant ${variantCount + 1}</span>
+            <button type="button" class="btn btn-danger btn-sm btn-modern" onclick="deleteVariant(this)">
+                <i class="fas fa-trash-alt me-1"></i>Delete
+            </button>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Color <span class="text-danger">*</span></label>
+                <input type="text" name="color[]" class="form-control required-field" 
+                       required placeholder="e.g., Black, Silver">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Price (₹) <span class="text-danger">*</span></label>
+                <input type="number" name="price[]" class="form-control required-field" 
+                       required placeholder="e.g., 19999" step="0.01">
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Storage <span class="optional-badge">(Optional)</span></label>
+                <input type="text" name="storage[]" class="form-control optional-field" 
+                       placeholder="e.g., 128GB, 256GB">
+                <small class="help-text">For phones/tablets/laptops</small>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">RAM <span class="optional-badge">(Optional)</span></label>
+                <input type="text" name="ram[]" class="form-control optional-field" 
+                       placeholder="e.g., 8GB, 12GB">
+                <small class="help-text">For phones/laptops</small>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Battery Capacity <span class="optional-badge">(Optional)</span></label>
+                <input type="text" name="battery_capacity[]" class="form-control optional-field" 
+                       placeholder="e.g., 5000mAh">
+                <small class="help-text">For phones, power banks, etc.</small>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <label class="form-label">Discount (%) <span class="text-danger">*</span></label>
+                <input type="number" name="discount_percent[]" class="form-control" value="0" step="0.01" required>
+                <small class="help-text">Enter 0 if no discount</small>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="image-label">Existing Images</label>
+            <div class="existing-images-container">
+                <p class="text-muted small">No existing images</p>
+            </div>
+            <input type="hidden" name="deleted_images_new_${newVariantId}" value="">
+        </div>
+        
+        <div class="mb-3">
+            <label class="fw-semibold">Variant Images <span class="text-danger">*</span></label>
+            <input type="file" name="images_${variantCount}" class="form-control" 
+                   multiple accept="image/*" required 
+                   onchange="previewNewImages(this, ${variantCount})">
+            <small class="help-text">You can select multiple images (required for new variants)</small>
+            <div id="newImagesPreview_${variantCount}" class="image-preview-container mt-2"></div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Variant Description <span class="optional-badge">(Optional)</span></label>
+            <textarea name="variant_description[]" class="form-control" rows="3" 
+                      placeholder="Specific details about this variant..."></textarea>
+        </div>
+    `;
+    
+    container.appendChild(div);
+    variantCount++;
+    
+    showToast('New variant added', 'success');
+}
+
+function deleteVariant(button) {
+    if (confirm('Are you sure you want to delete this variant? All images associated with it will also be deleted.')) {
+        const variantBox = button.closest(".variant-box");
+        variantBox.style.transition = 'all 0.3s ease';
+        variantBox.style.opacity = '0';
+        variantBox.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+            variantBox.remove();
+            renumberVariants();
+            showToast('Variant deleted', 'info');
+        }, 300);
+    }
+}
+
+function renumberVariants() {
+    const variants = document.querySelectorAll('#variant-container .variant-box');
+    variants.forEach((variant, index) => {
+        const variantNumberSpan = variant.querySelector('.variant-number');
+        if (variantNumberSpan) {
+            variantNumberSpan.textContent = `Variant ${index + 1}`;
+        }
+    });
+}
+
+function showToast(message, type) {
+    const existingToast = document.querySelector('.toast-message');
+    if (existingToast) {
+        existingToast.remove();
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = `toast-message toast-${type}`;
+    toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+// Form submission with loading state
+document.getElementById('editProductForm').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="loading"></span> Updating Product...';
+    
+    // Collect all deleted image IDs
+    let allDeletedIds = [];
+    for (let variantId in deletedImagesMap) {
+        if (deletedImagesMap[variantId] && deletedImagesMap[variantId].length > 0) {
+            allDeletedIds = allDeletedIds.concat(deletedImagesMap[variantId]);
+        }
+    }
+    
+    if (allDeletedIds.length > 0) {
+        let hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'deleted_image_ids';
+        hiddenInput.value = allDeletedIds.join(',');
+        this.appendChild(hiddenInput);
+    }
+});
+
+// Keyboard shortcut to add variant (Ctrl+Shift+V)
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.shiftKey && e.key === 'V') {
+        e.preventDefault();
+        addVariant();
+    }
+});
+
+// Warn before leaving if there are unsaved changes
+let formChanged = false;
+const formInputs = document.querySelectorAll('#editProductForm input, #editProductForm select, #editProductForm textarea');
+formInputs.forEach(input => {
+    input.addEventListener('change', function() {
+        formChanged = true;
+    });
+});
+
+window.addEventListener('beforeunload', function(e) {
+    if (formChanged) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+        return 'You have unsaved changes. Are you sure you want to leave?';
+    }
+});
+
+</script>
+
+{% endblock %}

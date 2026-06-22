@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+<h2 class="fw-bold" style="font-size: clamp(20px, 5vw, 28px);">
+<i class="fas fa-tachometer-alt"></i> Admin Dashboard
+</h2>
+
+<div class="d-flex gap-2 flex-wrap">
+
+<a href="/add-post/"
+class="btn btn-success"
+style="border-radius: 10px; padding: 8px 16px;">
+<i class="fas fa-plus-circle"></i> <span class="d-none d-sm-inline">Add New Product / Offer</span>
+<span class="d-inline d-sm-none">Add</span>
+</a>
+
+<a href="{% url 'logout' %}"
+class="btn btn-danger"
+style="border-radius: 10px; padding: 8px 16px;">
+<i class="fas fa-sign-out-alt"></i> <span class="d-none d-sm-inline">Logout</span>
+<span class="d-inline d-sm-none">Exit</span>
+</a>
+
+</div>
+
+</div>
+
+<!-- Stats Cards Row -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary text-white shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Total Products</h6>
+                        <h2 class="mb-0">{{ posts|length }}</h2>
+                    </div>
+                    <i class="fas fa-box fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Categories</h6>
+                        <h2 class="mb-0">10</h2>
+                    </div>
+                    <i class="fas fa-tags fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Quick Actions</h6>
+                        <h2 class="mb-0">Manage</h2>
+                    </div>
+                    <i class="fas fa-cog fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Products Table - Responsive -->
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">
+            <i class="fas fa-list"></i> Product List
+        </h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 40%;">Title</th>
+                        <th style="width: 20%;">Category</th>
+                        <th style="width: 20%;">Created</th>
+                        <th style="width: 15%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in posts %}
+                    <tr>
+                        <td class="align-middle">{{ forloop.counter }}</td>
+                        <td class="align-middle">
+                            <div class="d-flex align-items-center gap-2">
+                                {% if post.cover_image %}
+                                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px;">
+                                {% else %}
+                                <div style="width: 40px; height: 40px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <strong>{{ post.title }}</strong>
+                                    <br>
+                                    <small class="text-muted d-block d-sm-none">{{ post.category|title }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="align-middle d-none d-sm-table-cell">
+                            <span class="badge bg-secondary">{{ post.get_category_display }}</span>
+                        </td>
+                        <td class="align-middle d-none d-md-table-cell">
+                            <small>{{ post.created_at|date:"d M Y" }}</small>
+                            <br>
+                            <small class="text-muted">{{ post.created_at|time:"H:i" }}</small>
+                        </td>
+                        <td class="align-middle">
+                            <div class="btn-group btn-group-sm w-100" role="group">
+                                <a href="/edit-post/{{ post.id }}/"
+                                   class="btn btn-warning"
+                                   style="border-radius: 8px 0 0 8px;">
+                                    <i class="fas fa-edit"></i>
+                                    <span class="d-none d-lg-inline">Edit</span>
+                                </a>
+                                <a href="/delete-post/{{ post.id }}/"
+                                   class="btn btn-danger"
+                                   style="border-radius: 0 8px 8px 0;"
+                                   onclick="return confirm('Are you sure you want to delete \'{{ post.title }}\'? This action cannot be undone!');">
+                                    <i class="fas fa-trash-alt"></i>
+                                    <span class="d-none d-lg-inline">Dlt</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">
+                            <i class="fas fa-box-open fa-3x mb-3 d-block"></i>
+                            <h5>No products available</h5>
+                            <p class="mb-0">Click the "Add New Product" button to get started.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Tips Card -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                        <i class="fas fa-info-circle text-primary"></i>
+                        <strong class="ms-2">Quick Tips:</strong>
+                        <span class="text-muted ms-2 d-none d-sm-inline">Click Edit to modify product details, Delete to remove products permanently.</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button onclick="window.location.reload()" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-print"></i> <span class="d-none d-sm-inline">Print</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- Custom Responsive Styles -->
+<style>
+/* Responsive table improvements */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 12px;
+    }
+    
+    .table td, .table th {
+        padding: 10px 8px;
+        vertical-align: middle;
+    }
+    
+    .btn-group-sm .btn {
+        padding: 5px 8px;
+    }
+    
+    /* Improve touch targets on mobile */
+    .btn-group .btn {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Stats cards adjustments */
+    .card-body h2 {
+        font-size: 24px;
+    }
+    
+    .card-body h6 {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Stack buttons on very small screens */
+    .btn-group {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .btn-group .btn {
+        border-radius: 8px !important;
+        width: 100%;
+    }
+    
+    .btn-group-sm {
+        min-width: 80px;
+    }
+    
+    /* Adjust table font sizes */
+    .table td, .table th {
+        font-size: 13px;
+    }
+    
+    .badge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+
+/* Hover effects for desktop */
+@media (min-width: 1025px) {
+    .table tbody tr {
+        transition: background-color 0.2s;
+    }
+    
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .btn {
+        transition: transform 0.1s;
+    }
+    
+    .btn:active {
+        transform: scale(0.97);
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .btn:active {
+        transform: scale(0.96);
+    }
+    
+    .table tbody tr:active {
+        background-color: #f0f0f0;
+    }
+}
+
+/* Print styles */
+@media print {
+    .btn-group,
+    .row.mb-4,
+    .row.mt-4,
+    .btn {
+        display: none !important;
+    }
+    
+    .table-responsive {
+        overflow: visible !important;
+    }
+    
+    .table {
+        width: 100% !important;
+    }
+}
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- JavaScript for delete confirmation enhancement -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhance delete confirmation for mobile
+    const deleteButtons = document.querySelectorAll('.btn-danger');
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            if (!this.hasAttribute('onclick')) {
+                const productName = this.closest('tr')?.querySelector('td:first-child strong')?.innerText || 'this product';
+                if (!confirm(`Are you sure you want to delete "${productName}"? This action cannot be undone!`)) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+    });
+    
+    // Add touch feedback for mobile
+    if ('ontouchstart' in window) {
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,722 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+body {
+background: linear-gradient(
+135deg,
+#f5f7ff,
+#eef2ff
+);
+}
+
+.product-card {
+background: white;
+border-radius: 18px;
+padding: 25px;
+box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+transition: all 0.3s ease;
+}
+
+.image-box {
+background: #ffffff;
+border-radius: 16px;
+padding: 18px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.main-product-image {
+width: 100%;
+max-width: 420px;
+height: 420px;
+object-fit: contain;
+transition: transform 0.3s ease;
+}
+
+.main-product-image:hover {
+transform: scale(1.02);
+}
+
+.thumb-image {
+width: 80px;
+height: 80px;
+object-fit: cover;
+cursor: pointer;
+border-radius: 10px;
+transition: all 0.2s ease;
+border: 2px solid transparent;
+}
+
+.thumb-image:hover {
+transform: scale(1.08);
+border-color: #4f46e5;
+}
+
+.thumb-image.active {
+border-color: #4f46e5;
+box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+}
+
+.variant-btn {
+border-radius: 30px;
+font-weight: 600;
+padding: 10px 18px;
+transition: all 0.2s ease;
+margin: 4px;
+}
+
+.variant-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.variant-btn:active {
+transform: translateY(0);
+}
+
+.description-box {
+background: #f8fafc;
+padding: 15px;
+border-radius: 12px;
+margin-top: 15px;
+line-height: 1.6;
+}
+
+.whatsapp-btn {
+background: #25D366;
+border: none;
+transition: all 0.3s ease;
+font-weight: 600;
+padding: 14px;
+}
+
+.whatsapp-btn:hover {
+background: #128C7E;
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+/* Rating Stars */
+.rating {
+    display: inline-flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.star {
+    color: #ffc107;
+    font-size: 18px;
+}
+
+/* Stock Badge */
+.stock-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.in-stock {
+    background: #d4edda;
+    color: #155724;
+}
+
+.out-of-stock {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Toast Notification */
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    z-index: 9999;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.toast-message.show {
+    transform: translateX(0);
+}
+
+.toast-success {
+    background: #10b981;
+}
+
+.toast-info {
+    background: #3b82f6;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .product-card {
+        margin: 10px;
+        padding: 15px;
+        border-radius: 14px;
+    }
+    
+    .image-box {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .main-product-image {
+        height: auto !important;
+        max-height: 280px !important;
+        width: 100%;
+        object-fit: contain;
+    }
+    
+    .thumb-image {
+        width: 55px !important;
+        height: 55px !important;
+        margin: 3px !important;
+    }
+    
+    .variant-btn {
+        font-size: 11px !important;
+        padding: 8px 12px !important;
+        margin: 4px !important;
+    }
+    
+    .description-box {
+        padding: 12px;
+        font-size: 13px;
+    }
+    
+    h3.fw-bold {
+        font-size: 20px;
+    }
+    
+    h5.fw-bold {
+        font-size: 16px;
+    }
+    
+    .whatsapp-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .toast-message {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        transform: translateY(100px);
+    }
+    
+    .toast-message.show {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .thumb-image {
+        width: 45px !important;
+        height: 45px !important;
+    }
+    
+    .variant-btn {
+        font-size: 10px !important;
+        padding: 6px 10px !important;
+    }
+    
+    .product-card {
+        padding: 12px;
+    }
+}
+
+/* Tablet Optimization */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-product-image {
+        max-height: 350px;
+        height: auto;
+    }
+    
+    .thumb-image {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #4f46e5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Price Animation */
+.price-update {
+    animation: pricePop 0.3s ease;
+}
+
+@keyframes pricePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: #4f46e5;
+}
+
+.breadcrumb-item.active {
+    color: #666;
+}
+
+</style>
+
+<div class="container mt-4 mt-md-5">
+    
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'home' %}?category={{ post.category }}">{{ post.get_category_display }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ post.title|truncatechars:50 }}</li>
+        </ol>
+    </nav>
+
+    <div class="product-card">
+        
+        <div class="row">
+            
+            <!-- LEFT - Image Gallery -->
+            <div class="col-md-5 text-center">
+                
+                <div class="image-box">
+                    
+                    {% with first_variant=variants.first %}
+                    
+                    {% if first_variant and first_variant.images.first %}
+                    
+                    <!-- Main Image -->
+                    <img id="mainImage" 
+                         src="{{ first_variant.images.first.image.url }}" 
+                         class="main-product-image mb-3"
+                         alt="{{ post.title }}">
+                    
+                    <!-- Thumbnail Container -->
+                    <div id="thumbnailContainer" class="d-flex flex-wrap justify-content-center gap-2">
+                        
+                        {% for img in first_variant.images.all %}
+                        <img src="{{ img.image.url }}" 
+                             class="thumb-image {% if forloop.first %}active{% endif %}" 
+                             data-image="{{ img.image.url }}"
+                             alt="Thumbnail {{ forloop.counter }}">
+                        {% endfor %}
+                        
+                    </div>
+                    
+                    {% else %}
+                    
+                    <!-- Placeholder when no images -->
+                    <img id="mainImage" 
+                         src="https://via.placeholder.com/500x400?text=No+Image+Available" 
+                         class="main-product-image"
+                         alt="No image available">
+                    <p class="text-muted mt-2">No images available for this product</p>
+                    
+                    {% endif %}
+                    
+                    {% endwith %}
+                    
+                </div>
+                
+            </div>
+            
+            <!-- RIGHT - Product Details -->
+            <div class="col-md-7">
+                
+                <!-- Favorite Button -->
+                <button id="favoriteBtn" class="btn btn-outline-danger mb-3" data-post-id="{{ post.id }}" style="border-radius: 30px;">
+                    <i class="{% if is_favorite %}fas{% else %}far{% endif %} fa-heart"></i>
+                    <span id="favoriteText">{% if is_favorite %}Remove from Favorites{% else %}Add to Favorites{% endif %}</span>
+                </button>
+                
+                <!-- Stock Status -->
+                <div class="stock-badge in-stock">
+                    <i class="fas fa-check-circle"></i> In Stock
+                </div>
+                
+                <!-- Product Title -->
+                <h3 class="fw-bold mb-2">
+                    {{ post.title }}
+                </h3>
+                
+                <!-- Rating -->
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                    <span class="text-muted ms-2">(4.0/5 - 128 reviews)</span>
+                </div>
+                
+                <!-- Product Description -->
+                <p class="text-muted mt-2">
+                    {{ post.description }}
+                </p>
+                
+                <!-- Price Section -->
+                {% with first_variant=variants.first %}
+                <div id="priceSection" class="mt-3">
+                    
+                    {% if first_variant.discount_percent > 0 %}
+                    
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <span style="text-decoration: line-through; color: gray; font-size: 18px;">
+                            ₹ {{ first_variant.price }}
+                        </span>
+                        <span class="text-success fw-bold" style="font-size: 28px;">
+                            ₹ {{ first_variant.final_price }}
+                        </span>
+                        <span class="badge bg-danger" style="font-size: 14px; padding: 5px 10px;">
+                            {{ first_variant.discount_percent }}% OFF
+                        </span>
+                    </div>
+                    
+                    <small class="text-muted d-block mt-1">
+                        Inclusive of all taxes
+                    </small>
+                    
+                    {% else %}
+                    
+                    <div>
+                        <span class="fw-bold" style="font-size: 28px;">
+                            ₹ {{ first_variant.price }}
+                        </span>
+                        <small class="text-muted d-block">
+                            Inclusive of all taxes
+                        </small>
+                    </div>
+                    
+                    {% endif %}
+                    
+                </div>
+                
+                <!-- Variant Description -->
+                <div id="variantDescription" class="description-box">
+                    <i class="fas fa-info-circle text-primary me-2"></i>
+                    {{ first_variant.description|default:"No additional details available for this variant." }}
+                </div>
+                
+                {% endwith %}
+                
+                <hr class="my-4">
+                
+                <!-- Variants Selection -->
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-palette me-2"></i>Available Variants
+                </h5>
+                
+                <div class="mb-3 d-flex flex-wrap">
+                    
+                    {% for variant in variants %}
+                    
+                    <button type="button"
+                            class="btn btn-outline-primary variant-btn {% if forloop.first %}btn-primary{% else %}btn-outline-primary{% endif %}"
+                            data-price="{{ variant.price }}"
+                            data-final="{{ variant.final_price }}"
+                            data-discount="{{ variant.discount_percent }}"
+                            data-description="{{ variant.description|default:'No additional details available.'|escapejs }}"
+                            data-storage="{{ variant.storage|default:'N/A' }}"
+                            data-ram="{{ variant.ram|default:'N/A' }}"
+                            data-battery="{{ variant.battery_capacity|default:'N/A' }}"
+                            data-images='[
+                                {% for img in variant.images.all %}
+                                "{{ img.image.url }}"{% if not forloop.last %},{% endif %}
+                                {% endfor %}
+                            ]'>
+                        
+                        <i class="fas fa-mobile-alt me-1"></i>
+                        {{ variant.color }}
+                        {% if variant.storage %} | 📀 {{ variant.storage }}{% endif %}
+                        {% if variant.ram %} | ⚡ {{ variant.ram }}{% endif %}
+                        {% if variant.battery_capacity %} | 🔋 {{ variant.battery_capacity }}{% endif %}
+                        
+                    </button>
+                    
+                    {% empty %}
+                    
+                    <p class="text-muted">No variants available for this product.</p>
+                    
+                    {% endfor %}
+                    
+                </div>
+                
+                <hr class="my-4">
+                
+                <!-- WhatsApp Enquiry Button -->
+                <a href="https://wa.me/?text=I%20am%20interested%20in%20{{ post.title|urlencode }}%20from%20MobileHub"
+                   target="_blank"
+                   class="btn whatsapp-btn btn-lg w-100 text-white">
+                    <i class="fab fa-whatsapp me-2"></i> Enquire on WhatsApp
+                </a>
+                
+                <!-- Additional Info -->
+                <div class="mt-3 text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt me-1"></i> 100% Authentic Products
+                    </small>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </div>
+    
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+    
+    // Favorite button handler
+    const favoriteBtn = document.getElementById("favoriteBtn");
+    if (favoriteBtn) {
+        favoriteBtn.addEventListener("click", function() {
+            const postId = this.dataset.postId;
+            toggleFavorite(postId, this);
+        });
+    }
+    
+    const buttons = document.querySelectorAll(".variant-btn");
+    const mainImage = document.getElementById("mainImage");
+    const priceDiv = document.getElementById("priceSection");
+    const thumbContainer = document.getElementById("thumbnailContainer");
+    const descriptionDiv = document.getElementById("variantDescription");
+    
+    // Function to update active thumbnail styling
+    function updateActiveThumbnail(activeSrc) {
+        const allThumbs = document.querySelectorAll(".thumb-image");
+        allThumbs.forEach(thumb => {
+            thumb.classList.remove("active");
+            if (thumb.src === activeSrc) {
+                thumb.classList.add("active");
+            }
+        });
+    }
+    
+    // Function to add price animation
+    function animatePrice() {
+        priceDiv.classList.add("price-update");
+        setTimeout(() => {
+            priceDiv.classList.remove("price-update");
+        }, 300);
+    }
+    
+    // Variant button click handler
+    buttons.forEach(button => {
+        
+        button.addEventListener("click", function () {
+            
+            const price = this.dataset.price;
+            const final = this.dataset.final;
+            const discount = this.dataset.discount;
+            const description = this.dataset.description;
+            const images = JSON.parse(this.dataset.images);
+            
+            // Update Images
+            if (images && images.length > 0) {
+                
+                mainImage.src = images[0];
+                mainImage.alt = "Product image";
+                
+                // Update thumbnail container
+                if (thumbContainer) {
+                    thumbContainer.innerHTML = "";
+                    
+                    images.forEach((img, index) => {
+                        const thumb = document.createElement("img");
+                        thumb.src = img;
+                        thumb.className = "thumb-image me-2 mb-2";
+                        if (index === 0) thumb.classList.add("active");
+                        thumb.alt = `Thumbnail ${index + 1}`;
+                        
+                        thumb.onclick = function () {
+                            mainImage.src = this.src;
+                            updateActiveThumbnail(this.src);
+                        };
+                        
+                        thumbContainer.appendChild(thumb);
+                    });
+                }
+            }
+            
+            // Update Price
+            animatePrice();
+            
+            if (parseFloat(discount) > 0) {
+                priceDiv.innerHTML = `
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <span style="text-decoration: line-through; color: gray; font-size: 18px;">
+                            ₹ ${parseFloat(price).toLocaleString('en-IN')}
+                        </span>
+                        <span class="text-success fw-bold" style="font-size: 28px;">
+                            ₹ ${parseFloat(final).toLocaleString('en-IN')}
+                        </span>
+                        <span class="badge bg-danger" style="font-size: 14px; padding: 5px 10px;">
+                            ${discount}% OFF
+                        </span>
+                    </div>
+                    <small class="text-muted d-block mt-1">
+                        Inclusive of all taxes
+                    </small>
+                `;
+            } else {
+                priceDiv.innerHTML = `
+                    <div>
+                        <span class="fw-bold" style="font-size: 28px;">
+                            ₹ ${parseFloat(price).toLocaleString('en-IN')}
+                        </span>
+                        <small class="text-muted d-block">
+                            Inclusive of all taxes
+                        </small>
+                    </div>
+                `;
+            }
+            
+            // Update Description
+            if (descriptionDiv) {
+                descriptionDiv.innerHTML = `<i class="fas fa-info-circle text-primary me-2"></i> ${description}`;
+            }
+            
+            // Update Active Button Styling
+            buttons.forEach(btn => {
+                btn.classList.remove("btn-primary");
+                btn.classList.add("btn-outline-primary");
+            });
+            this.classList.remove("btn-outline-primary");
+            this.classList.add("btn-primary");
+            
+        });
+        
+    });
+    
+    // Thumbnail click handler for initial thumbs
+    const initialThumbs = document.querySelectorAll(".thumb-image");
+    initialThumbs.forEach(thumb => {
+        thumb.addEventListener("click", function() {
+            mainImage.src = this.src;
+            updateActiveThumbnail(this.src);
+        });
+    });
+    
+    // Add loading indicator for images
+    if (mainImage) {
+        mainImage.addEventListener("load", function() {
+            this.style.opacity = "1";
+        });
+        
+        mainImage.addEventListener("error", function() {
+            this.src = "https://via.placeholder.com/500x400?text=Image+Not+Found";
+        });
+    }
+    
+});
+
+// Favorite toggle function
+function toggleFavorite(postId, button) {
+    fetch('/toggle-favorite/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({ post_id: postId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const icon = button.querySelector('i');
+        const text = button.querySelector('#favoriteText');
+        if (data.status === 'added') {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            text.innerText = 'Remove from Favorites';
+            showToast('Added to favorites!', 'success');
+        } else if (data.status === 'removed') {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            text.innerText = 'Add to Favorites';
+            showToast('Removed from favorites!', 'info');
+        }
+    })
+    .catch(error => {
+        showToast('Please login to add favorites', 'info');
+    });
+}
+
+function showToast(message, type) {
+    // Remove any existing toast
+    const existingToast = document.querySelector('.toast-message');
+    if (existingToast) {
+        existingToast.remove();
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = `toast-message toast-${type}`;
+    toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+{% endblock %}

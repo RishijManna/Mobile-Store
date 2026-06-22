@@ -1,0 +1,708 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body {
+background: linear-gradient(135deg, #f4f7ff, #eef2ff);
+}
+
+/* MAIN CARD */
+.main-card {
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+transition: transform 0.3s ease;
+}
+
+.main-card:hover {
+transform: translateY(-2px);
+}
+
+/* HEADER */
+.gradient-header {
+background: linear-gradient(135deg, #4f46e5, #6366f1);
+padding: 22px;
+position: relative;
+overflow: hidden;
+}
+
+.gradient-header::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(10px, 10px); }
+}
+
+/* INPUT FIX */
+.form-control {
+width: 100%;
+border-radius: 10px;
+padding: 10px;
+font-size: 15px;
+transition: all 0.3s ease;
+}
+
+.form-control:focus {
+border-color: #4f46e5;
+box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* TEXTAREA */
+textarea {
+width: 100%;
+min-height: 140px;
+resize: vertical;
+transition: all 0.3s ease;
+}
+
+textarea:focus {
+border-color: #4f46e5;
+box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* VARIANT BOX */
+.variant-box {
+background: #ffffff;
+border-radius: 14px;
+transition: all 0.3s ease;
+border: 1px solid #e2e8f0;
+position: relative;
+overflow: hidden;
+}
+
+.variant-box:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+border-color: #c7d2fe;
+}
+
+.variant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e7ff;
+}
+
+.variant-number {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.btn-modern {
+border-radius: 10px;
+font-weight: 600;
+padding: 10px 18px;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.btn-modern:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-modern:active {
+transform: translateY(0);
+}
+
+/* OPTIONAL FIELD STYLE */
+.optional-badge {
+    font-size: 11px;
+    color: #888;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+.optional-field {
+    border-color: #e2e8f0;
+    background-color: #fafbfc;
+}
+
+/* Required field indicator */
+.required-field {
+    border-left: 3px solid #ef4444;
+}
+
+/* Success Button */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* Outline Button */
+.btn-outline-primary {
+    border: 2px solid #4f46e5;
+    color: #ffffff;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border-color: transparent;
+    color: white;
+}
+
+/* Danger Button */
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+/* Form Section */
+.form-section {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Image Upload Preview */
+.image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.image-preview {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #4f46e5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gradient-header {
+        padding: 15px;
+    }
+    
+    .variant-box {
+        padding: 15px !important;
+    }
+    
+    .btn-modern {
+        padding: 8px 14px;
+    }
+}
+
+/* Form Label */
+.form-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Help Text */
+.help-text {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Divider */
+.custom-divider {
+    margin: 25px 0;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #4f46e5, transparent);
+}
+
+/* Floating Animation for Save Button */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.btn-success {
+    animation: float 3s ease-in-out infinite;
+}
+
+.btn-success:hover {
+    animation: none;
+}
+
+/* Tooltip Style */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: none;
+    z-index: 100;
+}
+
+[data-tooltip]:hover:before {
+    display: block;
+}
+
+</style>
+
+<div class="container mt-5" style="max-width: 950px;">
+    <div class="card main-card border-0">
+        
+        <div class="gradient-header text-white text-center">
+            <h3 class="fw-bold mb-1">
+                <i class="fas fa-plus-circle me-2"></i>Add New Product
+            </h3>
+            <small>Mobile Store Admin Panel</small>
+        </div>
+        
+        <div class="card-body p-4">
+            
+            <form method="POST" enctype="multipart/form-data" id="addProductForm">
+                {% csrf_token %}
+                
+                <!-- PRODUCT BASIC INFORMATION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle text-primary"></i>
+                        Basic Information
+                    </div>
+                    
+                    <!-- PRODUCT NAME -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-tag text-danger me-1"></i>Product Name 
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" name="title" class="form-control required-field" 
+                               placeholder="Enter product name" required
+                               data-tooltip="Enter the full product name">
+                    </div>
+                    
+                    <!-- CATEGORY -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-folder-open text-danger me-1"></i>Category 
+                            <span class="text-danger">*</span>
+                        </label>
+                        <select name="category" class="form-control required-field" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="phones">📱 Phones</option>
+                            <option value="headphones">🎧 Headphones</option>
+                            <option value="earbuds">🎵 Earbuds</option>
+                            <option value="chargers">⚡ Chargers</option>
+                            <option value="phone_cover">📱 Phone Cover</option>
+                            <option value="power_banks">🔋 Power Banks</option>
+                            <option value="fridge">🧊 Fridge</option>
+                            <option value="washing_machine">🧺 Washing Machine</option>
+                            <option value="tv">📺 TV</option>
+                            <option value="ac">❄️ AC</option>
+                            <option value="laptop">💻 Laptop</option>  <!-- ADD THIS LINE -->
+                            <option value="others">📦 Others</option>
+                        </select>
+                    </div>
+                    
+                    <!-- COVER IMAGE -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-image text-danger me-1"></i>Cover Image 
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="file" name="cover_image" class="form-control required-field" 
+                               accept="image/*" required id="coverImageInput">
+                        <small class="help-text">This image will be displayed on the homepage product cards</small>
+                        <div id="coverImagePreview" class="image-preview-container mt-2"></div>
+                    </div>
+                    
+                    <!-- DESCRIPTION -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-align-left me-1"></i>General Description
+                        </label>
+                        <textarea name="description" class="form-control" 
+                                  placeholder="Write detailed product description..."></textarea>
+                        <small class="help-text">Describe the product features, benefits, and specifications</small>
+                    </div>
+                </div>
+                
+                <hr class="custom-divider">
+                
+                <!-- PRODUCT VARIANTS SECTION -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-palette text-primary"></i>
+                        Product Variants
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        <i class="fas fa-info-circle"></i> 
+                        <span class="text-danger">*</span> Required fields | 
+                        <span class="text-secondary">(Optional)</span> fields can be left empty
+                    </p>
+                    
+                    <div id="variant-container">
+                        <!-- Variant 1 will be here -->
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button type="button" class="btn btn-outline-primary btn-modern" onclick="addVariant()">
+                            <i class="fas fa-plus-circle me-2"></i>Add Another Variant
+                        </button>
+                    </div>
+                </div>
+                
+                <br>
+                
+                <!-- FORM ACTIONS -->
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg fw-bold btn-modern" id="submitBtn">
+                        <i class="fas fa-save me-2"></i>Save Product
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-modern" onclick="window.location.href='/admin-dashboard/'">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </button>
+                </div>
+                
+            </form>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+let variantCount = 0;
+
+// Initialize first variant on page load
+document.addEventListener('DOMContentLoaded', function() {
+    addVariant();
+    setupImagePreview();
+});
+
+function setupImagePreview() {
+    const coverInput = document.getElementById('coverImageInput');
+    if (coverInput) {
+        coverInput.addEventListener('change', function(e) {
+            const previewContainer = document.getElementById('coverImagePreview');
+            previewContainer.innerHTML = '';
+            
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.createElement('div');
+                    preview.className = 'image-preview';
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="Cover preview">
+                        <div class="remove-preview" onclick="this.parentElement.remove()">×</div>
+                    `;
+                    previewContainer.appendChild(preview);
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    }
+}
+
+function addVariant() {
+    const container = document.getElementById("variant-container");
+    const variantNumber = variantCount + 1;
+    
+    const newVariant = document.createElement("div");
+    newVariant.className = "variant-box border p-3 mb-4";
+    newVariant.setAttribute('data-variant-id', variantCount);
+    
+    newVariant.innerHTML = `
+        <div class="variant-header">
+            <span class="variant-number">Variant ${variantNumber}</span>
+            <button type="button" class="btn btn-danger btn-sm btn-modern" onclick="deleteVariant(this)">
+                <i class="fas fa-trash-alt me-1"></i>Delete
+            </button>
+        </div>
+        
+        <div class="row">
+            <!-- COLOR - REQUIRED -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-palette"></i> Color 
+                    <span class="text-danger">*</span>
+                </label>
+                <input type="text" name="color[]" class="form-control required-field" 
+                       placeholder="e.g., Black, Silver, Blue" required>
+            </div>
+            
+            <!-- PRICE - REQUIRED -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-rupee-sign"></i> Price (₹) 
+                    <span class="text-danger">*</span>
+                </label>
+                <input type="number" name="price[]" class="form-control required-field" 
+                       placeholder="e.g., 19999" step="0.01" required>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- STORAGE - OPTIONAL -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-database"></i> Storage 
+                    <span class="optional-badge">(Optional)</span>
+                </label>
+                <input type="text" name="storage[]" class="form-control optional-field" 
+                       placeholder="e.g., 128GB, 256GB">
+                <small class="help-text">For phones/tablets/laptops</small>
+            </div>
+            
+            <!-- RAM - OPTIONAL -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-microchip"></i> RAM 
+                    <span class="optional-badge">(Optional)</span>
+                </label>
+                <input type="text" name="ram[]" class="form-control optional-field" 
+                       placeholder="e.g., 8GB, 12GB">
+                <small class="help-text">For phones/laptops</small>
+            </div>
+            
+            <!-- BATTERY CAPACITY - OPTIONAL -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-battery-full"></i> Battery Capacity 
+                    <span class="optional-badge">(Optional)</span>
+                </label>
+                <input type="text" name="battery_capacity[]" class="form-control optional-field" 
+                       placeholder="e.g., 5000mAh">
+                <small class="help-text">For phones, power banks, etc.</small>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- DISCOUNT - REQUIRED -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-percent"></i> Discount (%) 
+                    <span class="text-danger">*</span>
+                </label>
+                <input type="number" name="discount_percent[]" class="form-control" 
+                       value="0" step="0.01" required>
+                <small class="help-text">Enter 0 if no discount</small>
+            </div>
+            
+            <!-- VARIANT IMAGES - REQUIRED -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">
+                    <i class="fas fa-images"></i> Variant Images 
+                    <span class="text-danger">*</span>
+                </label>
+                <input type="file" name="images_${variantCount}" class="form-control" 
+                       multiple accept="image/*" required 
+                       onchange="previewVariantImages(this, ${variantCount})">
+                <small class="help-text">You can select multiple images</small>
+                <div id="variantImagePreview_${variantCount}" class="image-preview-container mt-2"></div>
+            </div>
+        </div>
+        
+        <!-- VARIANT DESCRIPTION - OPTIONAL -->
+        <div class="mb-3">
+            <label class="form-label">
+                <i class="fas fa-align-left"></i> Variant Description 
+                <span class="optional-badge">(Optional)</span>
+            </label>
+            <textarea name="variant_description[]" class="form-control" rows="3" 
+                      placeholder="Specific details about this variant..."></textarea>
+        </div>
+    `;
+    
+    container.appendChild(newVariant);
+    variantCount++;
+}
+
+function previewVariantImages(input, variantId) {
+    const previewContainer = document.getElementById(`variantImagePreview_${variantId}`);
+    if (!previewContainer) return;
+    
+    previewContainer.innerHTML = '';
+    
+    if (input.files) {
+        Array.from(input.files).forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.createElement('div');
+                preview.className = 'image-preview';
+                preview.innerHTML = `
+                    <img src="${e.target.result}" alt="Preview ${index + 1}">
+                    <div class="remove-preview" onclick="this.parentElement.remove()">×</div>
+                `;
+                previewContainer.appendChild(preview);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+}
+
+function deleteVariant(button) {
+    const variantBox = button.closest(".variant-box");
+    if (variantBox) {
+        variantBox.style.transition = 'all 0.3s ease';
+        variantBox.style.opacity = '0';
+        variantBox.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+            variantBox.remove();
+            // Renumber remaining variants
+            renumberVariants();
+        }, 300);
+    }
+}
+
+function renumberVariants() {
+    const variants = document.querySelectorAll('#variant-container .variant-box');
+    variants.forEach((variant, index) => {
+        const variantNumberSpan = variant.querySelector('.variant-number');
+        if (variantNumberSpan) {
+            variantNumberSpan.textContent = `Variant ${index + 1}`;
+        }
+    });
+}
+
+// Form submission with loading state
+document.getElementById('addProductForm')?.addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="loading"></span> Saving Product...';
+    
+    // Re-enable if form is invalid (will be handled by browser)
+    setTimeout(() => {
+        if (!submitBtn.disabled) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Product';
+        }
+    }, 5000);
+});
+
+// Form validation before submit
+function validateForm() {
+    const variants = document.querySelectorAll('#variant-container .variant-box');
+    if (variants.length === 0) {
+        alert('Please add at least one product variant');
+        return false;
+    }
+    
+    let hasError = false;
+    variants.forEach((variant, index) => {
+        const color = variant.querySelector('input[name="color[]"]').value;
+        const price = variant.querySelector('input[name="price[]"]').value;
+        const images = variant.querySelector(`input[name="images_${index}"]`);
+        
+        if (!color || !price) {
+            hasError = true;
+            alert(`Variant ${index + 1}: Color and Price are required fields`);
+        }
+    });
+    
+    return !hasError;
+}
+
+// Add keyboard shortcut for adding variant (Ctrl+Shift+V)
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.shiftKey && e.key === 'V') {
+        e.preventDefault();
+        addVariant();
+    }
+});
+
+// Auto-save draft functionality (optional)
+let autoSaveTimeout;
+const formInputs = document.querySelectorAll('input, textarea, select');
+formInputs.forEach(input => {
+    input.addEventListener('input', function() {
+        clearTimeout(autoSaveTimeout);
+        autoSaveTimeout = setTimeout(() => {
+            console.log('Auto-save draft... (implement if needed)');
+        }, 3000);
+    });
+});
+</script>
+
+{% endblock %}

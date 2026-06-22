@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+
+<title>Godhuli Mobiles - Your One-Stop Mobile Store</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP -->
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet"
+>
+
+<!-- FONT AWESOME (for better icons on mobile) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- CUSTOM CSS -->
+<link
+rel="stylesheet"
+href="/static/css/STylE.css"
+>
+
+<style>
+
+/* ===== RESPONSIVE STICKY FOOTER ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Main layout wrapper */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+}
+
+/* Content grows */
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Footer stays at bottom */
+footer {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+/* VERY IMPORTANT — background elements must not affect height */
+.video-bg,
+.floating-gadget,
+.charger-animation,
+.particles {
+    position: fixed;
+    z-index: -1;
+}
+
+/* ===== RESPONSIVE NAVBAR ===== */
+.custom-navbar {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo-box {
+    width: 50px;
+    height: 40px;
+    border-radius: 3px;
+    display: flex;
+    
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-right: 10px;
+}
+
+.navbar-brand-text {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3e38a5, #7533bd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Mobile menu improvements */
+@media (max-width: 768px) {
+    .custom-navbar .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .navbar-brand-text {
+        font-size: 18px;
+    }
+    
+    .logo-box {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY ===== */
+@media (max-width: 768px) {
+    h1, .hero-title {
+        font-size: 28px !important;
+    }
+    
+    h2 {
+        font-size: 24px !important;
+    }
+    
+    h3 {
+        font-size: 20px !important;
+    }
+    
+    p {
+        font-size: 14px !important;
+    }
+}
+
+/* ===== WIDER CONTAINER - SAME AS PREVIOUS MODIFICATION ===== */
+/* This makes the container wider across all devices */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Wider container breakpoints for all devices - matching previous modification */
+@media (min-width: 576px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 0 30px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1600px;
+    }
+}
+
+/* ===== TOUCH-FRIENDLY BUTTONS ===== */
+button, 
+.btn, 
+.filter-btn,
+.delete-image-btn {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+    button, 
+    .btn,
+    .filter-btn {
+        min-height: 44px;
+        padding: 10px 16px !important;
+    }
+    
+    .delete-image-btn {
+        min-height: auto;
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ===== RESPONSIVE CARDS ===== */
+.card {
+    transition: transform 0.2s;
+}
+
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 15px;
+    }
+    
+    .card-img-top {
+        height: 200px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-img-top {
+        height: 180px !important;
+    }
+}
+
+/* ===== RESPONSIVE GRID ===== */
+.row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+@media (max-width: 768px) {
+    .col-lg-4, .col-md-6, .col-sm-12 {
+        padding: 0 8px;
+    }
+}
+
+/* ===== RESPONSIVE FILTER BUTTONS ===== */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.filter-btn {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .filter-buttons {
+        gap: 6px;
+    }
+    
+    .filter-btn {
+        font-size: 12px;
+        padding: 6px 12px !important;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-buttons {
+        gap: 5px;
+    }
+    
+    .filter-btn {
+        font-size: 11px;
+        padding: 5px 10px !important;
+    }
+}
+
+/* ===== RESPONSIVE FORMS ===== */
+.form-control,
+input, 
+select, 
+textarea {
+    width: 100%;
+    font-size: 16px !important;
+}
+
+@media (max-width: 768px) {
+    .form-control,
+    input, 
+    select, 
+    textarea {
+        font-size: 16px !important;
+        padding: 12px !important;
+    }
+}
+
+/* ===== RESPONSIVE MODALS & CARDS ===== */
+@media (max-width: 768px) {
+    .main-card,
+    .product-card,
+    .variant-box {
+        border-radius: 12px !important;
+    }
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== RESPONSIVE PRODUCT DETAIL PAGE ===== */
+@media (max-width: 768px) {
+    .main-product-image {
+        max-width: 100%;
+        height: auto !important;
+        max-height: 300px !important;
+    }
+    
+    .thumb-image {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .variant-btn {
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+    }
+}
+
+/* ===== RESPONSIVE FOOTER ===== */
+.visit-store-section {
+    padding: 40px 20px;
+    background: transparent;
+}
+
+.store-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Ensure each card takes equal width on desktop */
+@media (min-width: 992px) {
+    .store-cards-row > div {
+        flex: 1;
+        max-width: 33.333%;
+    }
+}
+
+.store-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    height: 100%;
+    transition: transform 0.3s;
+}
+
+.store-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.store-card h5 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.card-link {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+.visit-header {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.visit-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 991px) {
+    .store-cards-row > div {
+        flex: 0 0 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .visit-store-section {
+        padding: 30px 15px;
+    }
+    
+    .store-card {
+        padding: 20px;
+    }
+    
+    .visit-header {
+        font-size: 28px;
+    }
+    
+    .visit-subtitle {
+        font-size: 14px;
+    }
+    
+    .card-icon {
+        font-size: 40px;
+    }
+    
+    .store-card h5 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .store-cards-row > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .store-card {
+        padding: 15px;
+    }
+    
+    .visit-header {
+        font-size: 24px;
+    }
+    
+    .card-icon {
+        font-size: 36px;
+    }
+    
+    .store-card h5 {
+        font-size: 16px;
+    }
+    
+    .card-text {
+        font-size: 12px;
+    }
+}
+
+/* ===== FIX OVERFLOW ISSUES ===== */
+.hero-section,
+.search-filters-section,
+.products-container {
+    overflow-x: hidden;
+}
+
+/* ===== IMPROVE SCROLLING ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ===== MOBILE-SPECIFIC FIXES ===== */
+@media (max-width: 768px) {
+    .d-flex {
+        flex-wrap: wrap;
+    }
+    
+    .justify-content-between {
+        gap: 10px;
+    }
+    
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .position-relative {
+        position: relative;
+    }
+    
+    .mb-4 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mt-5 {
+        margin-top: 1.5rem !important;
+    }
+}
+
+/* ===== TABLET OPTIMIZATION ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        padding: 0 30px;
+    }
+    
+    .card-img-top {
+        height: 220px !important;
+    }
+}
+
+/* ===== LANDSCAPE MODE FIXES ===== */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero-section {
+        min-height: 300px;
+    }
+    
+    .card-img-top {
+        height: 160px !important;
+    }
+}
+
+/* ===== PREVENT TEXT SELECTION ON BUTTONS ===== */
+button, .btn {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ===== BETTER TOUCH RESPONSE ===== */
+@media (hover: none) and (pointer: coarse) {
+    button:active, 
+    .btn:active,
+    .filter-btn:active {
+        transform: scale(0.97);
+        transition: transform 0.1s;
+    }
+}
+
+/* Hide background videos on mobile for performance */
+@media (max-width: 768px) {
+    .video-bg {
+        display: none;
+    }
+    
+    .floating-gadget,
+    .particles {
+        display: none;
+    }
+}
+
+/* ===== SAFE AREA INSETS FOR MODERN IPHONES (NOTCH & DYNAMIC ISLAND) ===== */
+@supports (padding: max(0px)) {
+    .container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    .custom-navbar .container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    .visit-store-section .container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+}
+
+/* ===== EXTRA WIDE SCREEN OPTIMIZATION ===== */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1800px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Hidden element to store login status for JavaScript -->
+<span id="userLoginStatus" data-logged-in="{{ user.is_authenticated|yesno:'true,false' }}" style="display: none;"></span>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        
+        <!-- LEFT SIDE -->
+        <div class="d-flex align-items-center">
+            <button onclick="history.back()" class="btn btn-outline-secondary me-3" style="border-radius: 10px; padding: 6px 14px; font-weight: 500;">
+                <i class="fas fa-arrow-left"></i> <span class="d-none d-sm-inline">Back</span>
+            </button>
+            <div class="logo-box">📱</div>
+            <div class="navbar-brand-text">Godhuli Mobiles</div>
+        </div>
+        
+        <!-- RIGHT SIDE -->
+        <div class="d-flex align-items-center gap-2">
+            <a href="{% url 'favorites_list' %}" class="btn btn-outline-danger position-relative">
+                <i class="fas fa-heart"></i>
+                <span class="d-none d-sm-inline"> Favorites</span>
+            </a>
+            <a href="/admin-dashboard/" class="btn btn-warning">
+                <i class="fas fa-user-shield"></i> <span class="d-none d-sm-inline">Admin</span>
+            </a>
+        </div>
+        
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- FOOTER (GLOBAL) -->
+<footer>
+    <div class="visit-store-section">
+        <div class="container">
+            <h2 class="visit-header">Visit Our Store</h2>
+            <p class="visit-subtitle">Come see our products in person</p>
+            
+            <div class="store-cards-row">
+                <!-- Address Card -->
+                <div>
+                    <div class="store-card">
+                        <div class="card-icon">📍</div>
+                        <h5>Our Address</h5>
+                        <p class="card-text">HB Town, Indralok 5/A, Opp. SBI Bank, Sodepur Rd, Indralok, Sodepur, Panihati, West Bengal 700110</p>
+                        <a href="https://www.google.com/maps/place/Godhuli+Mobiles/@22.6963475,88.3935405,19z/data=!3m1!4b1!4m6!3m5!1s0x39f89c05230343cb:0xfb23650225dbd65a!8m2!3d22.6963463!4d88.3941842!16s%2Fg%2F11bbx02gz0?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D"
+   target="_blank"
+   class="card-link">
+    Open in Google Maps ›
+</a>
+                    </div>
+                </div>
+                
+                <!-- Contact Card -->
+                <div>
+                    <div class="store-card">
+                        <div class="card-icon">📞</div>
+                        <h5>Contact Us</h5>
+                        <p class="card-text">+91 84789 70212</p>
+                        
+                    </div>
+                </div>
+                
+                <!-- Hours Card -->
+                <div>
+                    <div class="store-card">
+                        <div class="card-icon">⏰</div>
+                        <h5>Store Hours</h5>
+                        <p class="card-text">Mon - Sun:</p>
+                        <p class="card-text">11:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- BACKGROUND ELEMENTS -->
+<video autoplay muted loop class="video-bg">
+    <source src="/static/videos/mobile-bg.mp4" type="video/mp4">
+</video>
+
+<!-- FLOATING GADGETS -->
+<div class="floating-gadget gadget1"></div>
+<div class="floating-gadget gadget2"></div>
+<div class="floating-gadget gadget3"></div>
+<div class="floating-gadget gadget4"></div>
+<div class="floating-gadget gadget5"></div>
+<div class="floating-gadget gadget6"></div>
+<div class="floating-gadget gadget7"></div>
+
+<!-- CHARGER ANIMATION -->
+<div class="charger-animation"></div>
+
+<!-- PARTICLES -->
+<div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<script src="/static/js/Script.js"></script>
+
+<!-- Bootstrap JS for responsive menu -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Mobile touch optimization and Global Functions -->
+<script>
+// Global toast function for use across all templates
+function showToast(message, type) {
+    // Remove any existing toast
+    const existingToast = document.querySelector('.toast-message');
+    if (existingToast) {
+        existingToast.remove();
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = `toast-message toast-${type}`;
+    toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+// Global function to get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Global function to check if user is logged in
+function isUserLoggedIn() {
+    const loginStatusElem = document.getElementById('userLoginStatus');
+    return loginStatusElem ? loginStatusElem.dataset.loggedIn === 'true' : false;
+}
+
+// Global toggle favorite function that works across all pages
+function toggleFavorite(postId, button) {
+    // Check if user is logged in first
+    if (!isUserLoggedIn()) {
+        showToast('Please login to add favorites', 'info');
+        setTimeout(() => {
+            window.location.href = '/login/';
+        }, 1500);
+        return;
+    }
+    
+    fetch('/toggle-favorite/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({ post_id: postId })
+    })
+    .then(response => {
+        if (response.status === 401) {
+            showToast('Please login to add favorites', 'info');
+            setTimeout(() => {
+                window.location.href = '/login/';
+            }, 1500);
+            throw new Error('Not authenticated');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.status === 'added') {
+            button.innerHTML = '<i class="fas fa-heart"></i>';
+            button.style.background = '#dc2626';
+            button.style.color = 'white';
+            showToast('Added to favorites!', 'success');
+        } else if (data.status === 'removed') {
+            button.innerHTML = '<i class="far fa-heart"></i>';
+            button.style.background = 'white';
+            button.style.color = '#dc2626';
+            showToast('Removed from favorites!', 'info');
+        }
+    })
+    .catch(error => {
+        if (error.message !== 'Not authenticated') {
+            showToast('Something went wrong. Please try again.', 'error');
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Improve button feedback on mobile
+    const allButtons = document.querySelectorAll('button, .btn, .filter-btn');
+    allButtons.forEach(button => {
+        button.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.97)';
+        });
+        button.addEventListener('touchend', function() {
+            this.style.transform = '';
+        });
+        button.addEventListener('touchcancel', function() {
+            this.style.transform = '';
+        });
+    });
+    
+    // Fix for iOS input zoom
+    const inputs = document.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            input.style.fontSize = '16px';
+        });
+    });
+    
+    // Fix for iOS Safari 100vh issue
+    const setVh = () => {
+        let vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    };
+    setVh();
+    window.addEventListener('resize', setVh);
+});
+
+// Add toast message styles if not present
+const toastStyles = document.createElement('style');
+toastStyles.textContent = `
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #333;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        z-index: 9999;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .toast-message.show {
+        transform: translateX(0);
+    }
+    
+    .toast-success {
+        background: #10b981;
+    }
+    
+    .toast-info {
+        background: #3b82f6;
+    }
+    
+    .toast-error {
+        background: #ef4444;
+    }
+    
+    @media (max-width: 768px) {
+        .toast-message {
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+            transform: translateY(100px);
+        }
+        
+        .toast-message.show {
+            transform: translateY(0);
+        }
+    }
+`;
+document.head.appendChild(toastStyles);
+</script>
+
+</body>
+
+</html>
